@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>RASHI • Birthday Experience 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+:root{
+  --pink:#ffafcc; --rose:#ffcad4; --violet:#cdb4db; --blue:#bde0fe; --mint:#caffbf; --ink:#222;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; overflow:hidden;
+  font-family:'Poppins', system-ui, -apple-system, Segoe UI, Roboto, 'Comic Sans MS', cursive;
+  color:var(--ink);
+  background:linear-gradient(120deg,var(--rose),var(--violet),var(--blue),var(--mint));
+}
+#app{height:100%; width:100%; position:relative}
+.page{
+  position:absolute; inset:0;
+  display:grid; grid-template-rows:auto 1fr auto;
+  padding:16px; gap:12px;
+  opacity:0; transform:scale(1.08) translateY(30px);
+  transition:opacity .8s ease, transform 1.2s cubic-bezier(.2,.8,.2,1);
+  pointer-events:none;
+}
+.page.active{opacity:1; transform:scale(1) translateY(0); pointer-events:auto}
+.card{
+  background:rgba(255,255,255,.8);
+  border-radius:24px; padding:16px;
+  box-shadow:0 18px 40px rgba(0,0,0,.18);
+}
+header,footer{display:flex; gap:10px; align-items:center; justify-content:space-between}
+h1,h2{margin:.2em 0}
+p{line-height:1.5}
+.row{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; align-items:center}
+.btn{
+  padding:14px 26px; border:none; border-radius:40px; font-size:1rem; cursor:pointer;
+  background:var(--pink);
+}
+.btn.alt{background:#ffd166}
+.btn.rage{background:#ff595e; color:#fff; animation:shake .45s infinite}
+.btn.ghost{background:transparent; border:2px dashed #333}
+@keyframes shake{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-4px)}}
+.float{animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-16px)}}
+.zoomEarth{animation:earth 1.2s cubic-bezier(.2,.8,.2,1)}
+@keyframes earth{from{transform:scale(2.2) rotate(-2deg)}to{transform:scale(1) rotate(0)}}
+.sticker{position:absolute; font-size:28px; animation:float 4s infinite; opacity:.9}
+.anime{width:180px}
+#cake{width:260px; height:180px; background:#ffcad4; border-radius:18px 18px 12px 12px; position:relative}
+#cake:before{content:''; position:absolute; inset:-16px 12px auto; height:26px; background:#fff; border-radius:20px}
+.slice{position:absolute; inset:0}
+.cutL{clip-path:polygon(0 0,50% 0,50% 100%,0 100%); background:rgba(255,255,255,.25)}
+.cutR{clip-path:polygon(50% 0,100% 0,100% 100%,50% 100%); background:rgba(255,255,255,.25)}
+#game{position:relative; width:100%; max-width:420px; height:240px; background:#fff; border-radius:20px; overflow:hidden}
+#heart{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-size:36px; cursor:pointer}
+#meteors{position:absolute; inset:0; background:radial-gradient(circle at 50% 120%, #0b1020, #000)}
+.meteor{position:absolute; width:2px; height:120px; background:linear-gradient(transparent,#fff); opacity:.8; animation:shoot 1.2s linear infinite}
+@keyframes shoot{from{transform:translate(-10vw,-10vh) rotate(45deg)}to{transform:translate(110vw,110vh) rotate(45deg)}}
+.fadeOut{opacity:0; transform:scale(.96)}
+small{opacity:.8}
+</style>
+</head>
+<body>
+<div id="app">
+<audio id="music" autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/30/audio_2c8c0c1c5f.mp3" type="audio/mpeg">
+</audio>
+
+<section class="page active zoomEarth" id="p1">
+  <header class="card">
+    <h1>🎉 Happy Birthday <span id="name">RASHI</span> 🎉</h1>
+    <button class="btn ghost" onclick="toggleMusic()">🎵 Music</button>
+  </header>
+  <main class="card">
+    <p>Dear Rashi, today celebrates your warmth, laughter, and grace—may this year bloom with love, confidence, gentle victories, and moments that make your heart feel wonderfully at home.</p>
+    <div class="row">
+      <button class="btn rage" onclick="rage('Clicked YES already? Bold 😏')">YES 😍</button>
+      <button class="btn" onclick="rage('Why nooo? I’m judging kindly 😭')">NO 😐</button>
+      <button class="btn alt" onclick="go(2)">NEXT ✨</button>
+    </div>
+  </main>
+  <footer class="card"><small>Professional touches • smooth transitions • joyful surprises</small></footer>
+</section>
+
+<section class="page" id="p2">
+  <header class="card"><h2>RASHI in Anime Mode ✨</h2></header>
+  <main class="card">
+    <div class="row">
+      <svg class="anime float" viewBox="0 0 200 260">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd6e0"/><stop offset="1" stop-color="#bde0fe"/></linearGradient></defs>
+        <rect x="30" y="40" rx="28" ry="28" width="140" height="180" fill="url(#g)"/>
+        <circle cx="100" cy="70" r="36" fill="#ffdab9"/>
+        <circle cx="88" cy="68" r="6"/><circle cx="112" cy="68" r="6"/>
+        <rect x="78" y="82" width="44" height="6" rx="3" fill="#e07a5f"/>
+        <circle cx="84" cy="70" r="14" fill="none" stroke="#333" stroke-width="3"/>
+        <circle cx="116" cy="70" r="14" fill="none" stroke="#333" stroke-width="3"/>
+        <line x1="98" y1="70" x2="102" y2="70" stroke="#333" stroke-width="3"/>
+        <path d="M64 50 q36-28 72 0 v20 h-72z" fill="#6d597a"/>
+        <text x="100" y="235" text-anchor="middle" font-size="16">RASHI</text>
+      </svg>
+      <img class="float" width="160" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif"/>
+      <img class="float" width="160" src="https://media.giphy.com/media/l0MYEqEzwMWFCg8rm/giphy.gif"/>
+    </div>
+    <p>Rashi, your kindness sparkles effortlessly; may every sunrise greet you with calm courage, sweet surprises, and the quiet certainty that you’re deeply cherished today and always.</p>
+    <div class="row">
+      <button class="btn" onclick="go(3)">NEXT 💫</button>
+      <button class="btn rage" onclick="rage('No escape—joy ahead 😈')">STAY</button>
+    </div>
+  </main>
+  <footer class="card"><small>Soft pastels • balanced spacing • joyful motion</small></footer>
+</section>
+
+<section class="page" id="p3">
+  <header class="card"><h2>🎂 Cut the Cake 🎂</h2></header>
+  <main class="card">
+    <p>May every slice bring laughter and sweetness, and may your wishes rise gently, finding you at just the right moment with perfect timing and warmth.</p>
+    <div class="row">
+      <div id="cake"><div id="l" class="slice"></div><div id="r" class="slice"></div></div>
+    </div>
+    <div class="row">
+      <button class="btn rage" onclick="cut('l')">CUT LEFT 🍰</button>
+      <button class="btn" onclick="cut('r')">CUT RIGHT 🍰</button>
+      <button class="btn alt" onclick="go(4)">NEXT 🎮</button>
+    </div>
+  </main>
+  <footer class="card"><small>Tap to celebrate • confetti joy</small></footer>
+</section>
+
+<section class="page" id="p4">
+  <header class="card"><h2>Mini Game: Catch the Heart 💖</h2></header>
+  <main class="card">
+    <p>A playful challenge for a playful soul—catch joy, dodge doubts, and remember that delight often appears when you least expect it.</p>
+    <div class="row">
+      <div id="game">
+        <div id="heart">💖</div>
+        <img width="90" style="position:absolute;bottom:10px;left:10px" src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif"/>
+        <img width="90" style="position:absolute;top:10px;right:10px" src="https://media.giphy.com/media/xUPGcgtKxm4PADy3Cw/giphy.gif"/>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn rage" onclick="rage('Too slow? Or teasing 😏')">WHY SO HARD?</button>
+      <button class="btn" onclick="go(5)">NEXT 🌠</button>
+    </div>
+  </main>
+  <footer class="card"><small>Responsive • smooth • delightful</small></footer>
+</section>
+
+<section class="page" id="p5">
+  <div id="meteors"></div>
+  <header class="card"><h2>🌠 Meteor Shower for Rashi 🌠</h2></header>
+  <main class="card">
+    <p>Like meteors across the sky, may your dreams streak brilliantly—brief yet breathtaking—reminding you that magic exists, especially when you believe in yourself.</p>
+    <div class="row">
+      <button class="btn rage" onclick="rage('Of course you loved it ✨')">LOVED IT</button>
+      <button class="btn" onclick="rage('Tell me why—still magical 😌')">MEH?</button>
+      <button class="btn alt" onclick="go(6)">FINAL 💖</button>
+    </div>
+  </main>
+  <footer class="card"><small>Immersive animation • cinematic feel</small></footer>
+</section>
+
+<section class="page" id="p6">
+  <header class="card"><h2>💝 Finale</h2></header>
+  <main class="card">
+    <p>Rashi, may happiness follow your footsteps gently, friendships grow deeper, love feel lighter, and every tomorrow meet you with grace, confidence, and joy.</p>
+    <div class="row">
+      <button class="btn rage" onclick="rage('Joy accepted 🎉')">ACCEPT JOY</button>
+      <button class="btn" onclick="go(1)">REPLAY 🔁</button>
+    </div>
+  </main>
+  <footer class="card"><small>Made with care • crafted with love</small></footer>
+</section>
+</div>
+
+<script>
+const NAME='RASHI'; document.getElementById('name').innerText=NAME;
+const emojis=['🎉','🍰','💖','🧸','✨','🌸','😂','😈'];
+for(let i=0;i<24;i++){const s=document.createElement('div'); s.className='sticker'; s.innerText=emojis[Math.floor(Math.random()*emojis.length)]; s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*100+'%'; document.body.appendChild(s);}
+let cur=1;
+function go(n){const a=document.getElementById('p'+cur), b=document.getElementById('p'+n); a.classList.remove('active'); a.classList.add('fadeOut'); setTimeout(()=>{a.classList.remove('fadeOut')},600); b.classList.add('active','zoomEarth'); setTimeout(()=>b.classList.remove('zoomEarth'),1200); cur=n;}
+function toggleMusic(){const m=document.getElementById('music'); m.paused?m.play():m.pause();}
+function confetti(){for(let i=0;i<18;i++){const d=document.createElement('div'); d.innerText=emojis[Math.floor(Math.random()*emojis.length)]; d.style.position='fixed'; d.style.left=Math.random()*100+'%'; d.style.top='-10px'; d.style.fontSize='22px'; d.style.animation='fall 2s linear'; document.body.appendChild(d); setTimeout(()=>d.remove(),2000);}}
+const st=document.createElement('style'); st.innerHTML='@keyframes fall{to{transform:translateY(120vh)}}'; document.head.appendChild(st);
+function cut(side){document.getElementById(side==='l'?'l':'r').className='slice '+(side==='l'?'cutL':'cutR'); confetti();}
+const heart=document.getElementById('heart'), game=document.getElementById('game');
+heart.addEventListener('mouseover', move); heart.addEventListener('click', ()=>{confetti(); alert('Caught! 💖')});
+function move(){const x=Math.random()*(game.clientWidth-40), y=Math.random()*(game.clientHeight-40); heart.style.left=x+'px'; heart.style.top=y+'px'; heart.style.transform='none';}
+function spawnMeteors(){const wrap=document.getElementById('meteors'); for(let i=0;i<28;i++){const m=document.createElement('div'); m.className='meteor'; m.style.left=Math.random()*100+'%'; m.style.top=Math.random()*-100+'px'; m.style.animationDelay=(Math.random()*1.2)+'s'; wrap.appendChild(m);}}
+spawnMeteors();
+function rage(msg){alert(msg);}
+</script>
+</body>
+</html>
